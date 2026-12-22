@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google LLC — People Operations | Chromatic Monograph Stage Deck</title>
+
+    <!-- Expressive Non-Generic Typography (Zero Inter/Roboto/Arial; Offline-Safe Fallbacks Below) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           MANDATORY VIEWPORT-BASE INVARIANTS (frontend-slides)
+           Strict 100dvh lock, clamp() typography, zero vertical overflow
+           ===================================================================== */
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: calc(var(--slide-padding) + 2.1rem) var(--slide-padding) calc(var(--slide-padding) + 0.55rem);
+        }
+
+        :root {
+            /* Calibrated Fluid Type Scale */
+            --title-size: clamp(1.7rem, 4.15vw, 3.45rem);
+            --h2-size: clamp(1.25rem, 2.45vw, 2.12rem);
+            --h3-size: clamp(0.96rem, 1.38vw, 1.22rem);
+            --body-size: clamp(0.78rem, 1.04vw, 0.99rem);
+            --small-size: clamp(0.66rem, 0.82vw, 0.8rem);
+
+            --slide-padding: clamp(1rem, 2.5vw, 2.4rem);
+            --content-gap: clamp(0.55rem, 1.15vw, 1.1rem);
+            --element-gap: clamp(0.35rem, 0.78vw, 0.72rem);
+
+            /* Chromatic Monograph Palette — No Pure Black, Desaturated Architectural Neutrals */
+            --obsidian: #0C111C;
+            --obsidian-elev: #141B2B;
+            --obsidian-line: rgba(226, 232, 240, 0.14);
+            --paper: #F5F4F0;
+            --paper-elev: #FFFFFF;
+            --paper-line: rgba(15, 23, 42, 0.14);
+            --ink: #111827;
+            --ink-body: #273244;
+            --ink-muted: #556173;
+            --chalk: #F8FAFC;
+            --chalk-muted: #94A3B8;
+
+            /* Calibrated Google Chromatic Signals (<80% saturation for projector legibility) */
+            --sig-blue: #2558D4;
+            --sig-blue-tint: #EDF2FD;
+            --sig-green: #167A48;
+            --sig-green-tint: #ECF8F1;
+            --sig-red: #C53030;
+            --sig-red-tint: #FDF0F0;
+            --sig-amber: #B4690E;
+            --sig-amber-tint: #FEF7EB;
+
+            /* Offline-Resilient Font Stacks */
+            --font-display: 'Syne', 'Trebuchet MS', 'Segoe UI', sans-serif;
+            --font-serif: 'Instrument Serif', Georgia, serif;
+            --font-body: 'Outfit', 'Segoe UI', Calibri, sans-serif;
+            --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+
+            /* Spring & Expo Easing (Zero Linear Transitions) */
+            --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card, .container, .content-box {
+            max-width: min(94vw, 1280px);
+            max-height: min(84vh, 760px);
+        }
+
+        .feature-list, .bullet-list { gap: clamp(0.28rem, 0.7vh, 0.65rem); }
+        .feature-list li, .bullet-list li { font-size: var(--body-size); line-height: 1.42; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(0.5rem, 1.15vw, 1rem); }
+        img, .image-container { max-width: 100%; max-height: min(50vh, 400px); object-fit: contain; }
+
+        @media (max-height: 750px) {
+            :root {
+                --slide-padding: clamp(0.7rem, 1.9vw, 1.4rem);
+                --content-gap: clamp(0.42rem, 0.88vw, 0.72rem);
+                --title-size: clamp(1.38rem, 3.4vw, 2.4rem);
+                --h2-size: clamp(1.08rem, 2.05vw, 1.66rem);
+                --h3-size: clamp(0.88rem, 1.22vw, 1.06rem);
+                --body-size: clamp(0.72rem, 0.92vw, 0.89rem);
+            }
+        }
+
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.45rem, 1.4vw, 0.95rem);
+                --content-gap: clamp(0.28rem, 0.68vw, 0.52rem);
+                --title-size: clamp(1.12rem, 2.9vw, 1.8rem);
+                --body-size: clamp(0.66rem, 0.85vw, 0.8rem);
+            }
+            .nav-dots, .keyboard-hint, .watermark-num { display: none; }
+        }
+
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.35rem, 1.1vw, 0.7rem);
+                --title-size: clamp(1rem, 2.6vw, 1.4rem);
+                --h2-size: clamp(0.88rem, 1.85vw, 1.15rem);
+                --body-size: clamp(0.6rem, 0.78vw, 0.74rem);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid, .asym-hero, .asym-2, .asym-3, .bento-4, .split-2 {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.15s !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        /* Projector Calm Mode ('C') */
+        body.calm-mode *, body.calm-mode *::before, body.calm-mode *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+        body.calm-mode .reveal { opacity: 1 !important; transform: none !important; }
+
+        /* =====================================================================
+           GLOBAL RESET & FIXED ARCHIVAL PAPER GRAIN (Zero Scroll Repaint)
+           ===================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--obsidian);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Fixed pointer-events-none subtle grain overlay */
+        .grain-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9000;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Top 4-Color Architectural Progress Track */
+        .ribbon-top {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            z-index: 9600;
+        }
+        .ribbon-top span:nth-child(1) { background: #3B71E8; }
+        .ribbon-top span:nth-child(2) { background: #D94336; }
+        .ribbon-top span:nth-child(3) { background: #E3A008; }
+        .ribbon-top span:nth-child(4) { background: #229653; }
+
+        /* =====================================================================
+           DESIGN SPELL #1: MORPHING DYNAMIC ISLAND STAGE CONSOLE
+           ===================================================================== */
+        .dynamic-island {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(12, 17, 28, 0.88);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 36px rgba(0, 0, 0, 0.28);
+            color: var(--chalk);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            transition: padding 0.35s var(--ease-spring), gap 0.35s var(--ease-expo);
+            max-width: 96vw;
+        }
+
+        .island-pulse {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #3B71E8;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .island-pulse::after {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1.5px solid currentColor;
+            opacity: 0.55;
+            animation: pulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.75); opacity: 0.75; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }
+
+        .island-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.16); }
+
+        .island-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #E2E8F0;
+            cursor: pointer;
+            transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+        }
+        .icon-btn:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255,255,255,0.34); }
+        .icon-btn:active { transform: scale(0.95); }
+        .icon-btn.active { background: #2558D4; border-color: #60A5FA; color: #FFFFFF; }
+        .icon-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* =====================================================================
+           SLIDE SURFACES & SWISS ARCHITECTURAL SYSTEM
+           ===================================================================== */
+        .slide-dark {
+            background-color: var(--obsidian);
+            color: var(--chalk);
+            background-image:
+                radial-gradient(ellipse at 12% 18%, rgba(37, 88, 212, 0.18) 0%, transparent 48%),
+                radial-gradient(ellipse at 88% 82%, rgba(22, 122, 72, 0.15) 0%, transparent 48%),
+                linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+        }
+
+        .slide-light {
+            background-color: var(--paper);
+            color: var(--ink);
+            background-image:
+                linear-gradient(rgba(17, 24, 39, 0.032) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(17, 24, 39, 0.032) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        /* Monumental Folio Watermark (canvas-design subtle spatial anchor) */
+        .watermark-num {
+            position: absolute;
+            right: clamp(1.5rem, 3.5vw, 3.2rem);
+            bottom: clamp(0.8rem, 2vh, 1.8rem);
+            font-family: var(--font-display);
+            font-size: clamp(5rem, 11vw, 9.5rem);
+            font-weight: 800;
+            line-height: 0.85;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.045;
+            letter-spacing: -0.05em;
+        }
+        .slide-dark .watermark-num { opacity: 0.055; color: #FFFFFF; }
+
+        .stage-frame {
+            width: min(93vw, 1260px);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--content-gap);
+            max-height: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Editorial Folio Header */
+        .folio-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--paper-line);
+            padding-bottom: clamp(0.32rem, 0.7vh, 0.55rem);
+        }
+        .slide-dark .folio-bar { border-bottom-color: var(--obsidian-line); }
+
+        .folio-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: var(--small-size);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .owner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: var(--small-size);
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 5px;
+            color: #FFFFFF;
+        }
+        .tag-blue { background: var(--sig-blue); }
+        .tag-green { background: var(--sig-green); }
+        .tag-red { background: var(--sig-red); }
+        .tag-ink { background: var(--ink); }
+
+        .c-blue { color: var(--sig-blue); }
+        .c-green { color: var(--sig-green); }
+        .c-red { color: var(--sig-red); }
+        .c-amber { color: var(--sig-amber); }
+        .slide-dark .c-blue { color: #60A5FA; }
+        .slide-dark .c-green { color: #4ADE80; }
+        .slide-dark .c-red { color: #F87171; }
+        .slide-dark .c-amber { color: #FBBF24; }
+
+        .heading-bar {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        h1.monument-title {
+            font-family: var(--font-display);
+            font-size: var(--title-size);
+            font-weight: 800;
+            line-height: 1.03;
+            letter-spacing: -0.035em;
+        }
+
+        h2.slide-h2 {
+            font-family: var(--font-display);
+            font-size: var(--h2-size);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+        }
+
+        .editorial-italic {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* =====================================================================
+           ASYMMETRIC SWISS LAYOUTS (Anti-Generic-Card-Overuse)
+           ===================================================================== */
+        .asym-hero {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: clamp(1rem, 2.2vw, 2.2rem);
+            align-items: center;
+        }
+
+        .asym-2 {
+            display: grid;
+            grid-template-columns: 1.28fr 1fr;
+            gap: clamp(0.75rem, 1.5vw, 1.4rem);
+            align-items: stretch;
+        }
+
+        .split-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(0.75rem, 1.4vw, 1.35rem);
+        }
+
+        .bento-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(0.55rem, 1vw, 0.95rem);
+        }
+
+        /* Hairline Architectural Matrix (Zero Box Spam!) */
+        .swiss-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border-top: 2px solid var(--ink);
+            border-bottom: 1px solid var(--paper-line);
+        }
+        .swiss-cell {
+            padding: clamp(0.65rem, 1.2vw, 1.1rem) clamp(0.75rem, 1.35vw, 1.25rem);
+            border-bottom: 1px solid var(--paper-line);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            transition: background 0.25s ease;
+        }
+        .swiss-cell:nth-child(odd) { border-right: 1px solid var(--paper-line); }
+        .swiss-cell:hover { background: rgba(255, 255, 255, 0.72); }
+
+        /* Elevated Glass / Tactile Panels (Used ONLY where elevation communicates hierarchy) */
+        .glass-panel {
+            background: rgba(20, 27, 43, 0.76);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px -12px rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+            padding: clamp(0.8rem, 1.4vw, 1.3rem);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .paper-card {
+            background: var(--paper-elev);
+            border: 1px solid var(--paper-line);
+            border-radius: 14px;
+            padding: clamp(0.7rem, 1.25vw, 1.15rem);
+            box-shadow: 0 14px 32px -16px rgba(15, 23, 42, 0.09);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            transition: transform 0.28s var(--ease-spring), border-color 0.22s ease, box-shadow 0.28s ease;
+        }
+        .paper-card.clickable { cursor: pointer; }
+        .paper-card.clickable:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 36px -14px rgba(37, 88, 212, 0.16);
+        }
+        .paper-card.clickable:active { transform: scale(0.985); }
+
+        .accent-bar-blue { border-top: 3.5px solid var(--sig-blue); }
+        .accent-bar-green { border-top: 3.5px solid var(--sig-green); }
+        .accent-bar-red { border-top: 3.5px solid var(--sig-red); }
+        .accent-bar-amber { border-top: 3.5px solid var(--sig-amber); }
+
+        .tint-blue { background: var(--sig-blue-tint); border-color: rgba(37, 88, 212, 0.25); }
+        .tint-green { background: var(--sig-green-tint); border-color: rgba(22, 122, 72, 0.25); }
+        .tint-red { background: var(--sig-red-tint); border-color: rgba(197, 48, 48, 0.25); }
+        .tint-amber { background: var(--sig-amber-tint); border-color: rgba(180, 105, 14, 0.3); }
+
+        .kicker {
+            font-family: var(--font-mono);
+            font-size: var(--small-size);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        h3.item-title {
+            font-family: var(--font-display);
+            font-size: var(--h3-size);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .body-copy { font-size: var(--body-size); line-height: 1.44; color: var(--ink-body); }
+        .slide-dark .body-copy { color: #CBD5E1; }
+
+        .clean-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(0.24rem, 0.5vh, 0.42rem);
+        }
+        .clean-list li {
+            font-size: var(--body-size);
+            line-height: 1.42;
+            padding-left: 1rem;
+            position: relative;
+            color: var(--ink-body);
+        }
+        .slide-dark .clean-list li { color: #CBD5E1; }
+        .clean-list li::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0.55em;
+            width: 5px; height: 5px;
+            border-radius: 1px;
+            background: currentColor;
+            opacity: 0.65;
+        }
+
+        .source-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: clamp(0.62rem, 0.74vw, 0.72rem);
+            color: var(--ink-muted);
+            padding-top: 0.32rem;
+            border-top: 1px solid var(--paper-line);
+        }
+        .slide-dark .source-footer { color: #94A3B8; border-top-color: var(--obsidian-line); }
+
+        /* =====================================================================
+           3D PARALLAX TILT & MAGNETIC INTERACTIONS (antigravity-design-expert)
+           ===================================================================== */
+        .tilt-surface {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.25s var(--ease-expo);
+        }
+
+        /* Segmented Control Pill */
+        .seg-group {
+            display: inline-flex;
+            background: rgba(15, 23, 42, 0.08);
+            padding: 3px;
+            border-radius: 9px;
+            gap: 3px;
+        }
+        .seg-btn {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            border: none;
+            background: transparent;
+            color: var(--ink-muted);
+            padding: 5px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background 0.22s ease, color 0.22s ease, transform 0.15s ease;
+        }
+        .seg-btn.active { background: var(--ink); color: #FFFFFF; }
+        .seg-btn:active { transform: scale(0.96); }
+
+        /* Slide 4: Interactive SVG Hiring Funnel Track */
+        .funnel-track {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            background: var(--obsidian);
+            color: #F8FAFC;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+
+        /* Slide 5: Interactive Dual-Track Ladder */
+        .rung {
+            display: grid;
+            grid-template-columns: 82px 1fr;
+            gap: 0.7rem;
+            align-items: center;
+            padding: clamp(0.28rem, 0.55vh, 0.46rem) 0.5rem;
+            border-bottom: 1px solid var(--paper-line);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s var(--ease-expo);
+        }
+        .rung:hover, .rung.active { background: var(--sig-blue-tint); transform: translateX(4px); }
+        .rung-code {
+            font-family: var(--font-mono);
+            font-size: var(--small-size);
+            font-weight: 700;
+            text-align: center;
+            padding: 3px 6px;
+            border-radius: 5px;
+            border: 1.5px solid var(--sig-blue);
+            color: var(--sig-blue);
+            background: #FFFFFF;
+        }
+
+        /* Slide 13: Comparative Jurisdiction Table */
+        .law-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #FFFFFF;
+            border-top: 2.5px solid var(--ink);
+            border-bottom: 1.5px solid var(--ink);
+            font-size: clamp(0.74rem, 0.96vw, 0.94rem);
+        }
+        .law-table th {
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: clamp(0.45rem, 0.85vh, 0.65rem) 0.85rem;
+            background: var(--obsidian);
+            color: #FFFFFF;
+        }
+        .law-table td {
+            padding: clamp(0.42rem, 0.82vh, 0.62rem) 0.85rem;
+            border-bottom: 1px solid var(--paper-line);
+            color: var(--ink-body);
+            transition: opacity 0.28s ease, background 0.28s ease;
+        }
+        .law-table.only-us td.col-pk { opacity: 0.22; }
+        .law-table.only-us td.col-us { background: var(--sig-blue-tint); font-weight: 600; }
+        .law-table.only-pk td.col-us { opacity: 0.22; }
+        .law-table.only-pk td.col-pk { background: var(--sig-red-tint); font-weight: 600; }
+
+        /* =====================================================================
+           SPEAKER NOTES DRAWER ('N')
+           ===================================================================== */
+        .notes-drawer {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.8rem;
+            width: min(90vw, 450px);
+            background: rgba(12, 17, 28, 0.95);
+            backdrop-filter: blur(14px);
+            color: #F8FAFC;
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            border-radius: 14px;
+            padding: 1rem 1.15rem;
+            z-index: 9400;
+            box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+            display: none;
+        }
+        .notes-drawer.open { display: block; }
+
+        /* Right-Edge Architectural Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.45rem, 1vw, 0.9rem);
+            top: 52%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 8800;
+        }
+        .nav-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            border: 1.5px solid rgba(100, 116, 139, 0.6);
+            background: transparent; cursor: pointer; padding: 0;
+            position: relative;
+            transition: transform 0.22s var(--ease-spring), background 0.2s ease;
+        }
+        .nav-dot.active { background: #3B71E8; border-color: #3B71E8; transform: scale(1.4); }
+        .nav-dot:hover::after {
+            content: attr(data-label);
+            position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+            background: var(--obsidian); color: #F8FAFC;
+            font-family: var(--font-mono); font-size: 0.65rem;
+            white-space: nowrap; padding: 3px 8px; border-radius: 5px;
+            pointer-events: none;
+        }
+
+        /* Staggered Reveals (GPU Transform + Opacity Only) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s var(--ease-expo), transform 0.6s var(--ease-expo);
+        }
+        .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+        .d1 { transition-delay: 0.05s; }
+        .d2 { transition-delay: 0.13s; }
+        .d3 { transition-delay: 0.21s; }
+        .d4 { transition-delay: 0.29s; }
+    </style>
+</head>
+<body>
+
+    <!-- Subtle Fixed Archival Print Grain -->
+    <div class="grain-layer" aria-hidden="true"></div>
+
+    <!-- Top 4-Color Google Signature Ribbon -->
+    <div class="ribbon-top" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <!-- Dynamic Island Live Stage Console (Zero Emojis — Crisp Inline SVGs) -->
+    <header class="dynamic-island" role="banner">
+        <span class="island-pulse" id="islandDot" aria-hidden="true"></span>
+        <span id="islandFolio" style="font-weight:700;">01 / 16</span>
+        <span class="island-sep"></span>
+        <span id="islandOwner" style="color:#93C5FD; font-weight:700;">ALL MEMBERS</span>
+        <span class="island-sep keyboard-hint"></span>
+        <span id="stageClock" class="keyboard-hint" title="Click to reset stage timer" style="cursor:pointer; color:#FBBF24;">00:00</span>
+
+        <div class="island-actions keyboard-hint">
+            <button class="icon-btn" id="btnNotes" title="Speaker Notes (N)">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                Notes
+            </button>
+            <button class="icon-btn" id="btnCalm" title="Calm Projector Mode (C)">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42"/></svg>
+                Calm
+            </button>
+            <button class="icon-btn" id="btnFS" title="Fullscreen (F)">
+                <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Right-Edge Navigation Dots -->
+    <nav class="nav-dots" id="navDots" aria-label="Slide Navigation"></nav>
+
+    <!-- Presenter Notes Drawer -->
+    <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+        <div style="font-family:var(--font-mono); font-size:0.7rem; color:#60A5FA; text-transform:uppercase; margin-bottom:0.35rem;" id="notesHeader">Speaker Notes</div>
+        <p style="font-size:0.84rem; line-height:1.48; color:#E2E8F0;" id="notesBody"></p>
+    </aside>
+
+    <main id="deck">
+
+        <!-- =====================================================
+             SLIDE 01: ASYMMETRIC ARCHITECTURAL HERO COVER
+             ===================================================== -->
+        <section class="slide slide-dark" data-title="01 · Cover" data-owner="Group Intro" data-color="#3B71E8" data-notes="Assalam-o-Alaikum Sir Waseem Ahmad and class. Today Murshad Aziz (508792), Manahil Faran (511190), and Danyal Aqeel (503823) present our 13-function HRM analysis of Google LLC (Alphabet Inc.), anchored in Google’s August 2026 Islamabad office inauguration.">
+            <span class="watermark-num">01</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left" style="color:#93C5FD;">
+                            <span>ASSIGNMENT NUMBER 2 // HUMAN RESOURCE MANAGEMENT</span>
+                        </div>
+                        <span style="font-family:var(--font-mono); font-size:var(--small-size); color:#94A3B8;">33.6844° N, 73.0479° E // ISLAMABAD</span>
+                    </div>
+
+                    <div class="asym-hero">
+                        <!-- Left Asymmetric Typography Column -->
+                        <div class="reveal d2" style="display:flex; flex-direction:column; gap:1rem;">
+                            <h1 class="monument-title">
+                                Human Resource<br>Functions at<br>
+                                <span style="color:#60A5FA;">G</span><span style="color:#F87171;">o</span><span style="color:#FBBF24;">o</span><span style="color:#60A5FA;">g</span><span style="color:#4ADE80;">l</span><span style="color:#F87171;">e</span> LLC
+                                <span class="editorial-italic" style="color:#94A3B8; font-weight:400;">(Alphabet Inc.)</span>
+                            </h1>
+                            <p class="body-copy" style="font-size:clamp(0.95rem, 1.35vw, 1.18rem); max-width:54ch;">
+                                Evidence-Based "People Operations", 2025–2026 Policy Shifts &amp; Pakistan Comparative HRM Analysis.
+                            </p>
+                            <div style="display:flex; flex-wrap:wrap; gap:0.65rem; font-family:var(--font-mono); font-size:0.74rem; color:#CBD5E1; padding-top:0.4rem; border-top:1px solid var(--obsidian-line);">
+                                <span>SUBMITTED TO: <strong style="color:#FFFFFF;">SIR WASEEM AHMAD</strong></span>
+                                <span style="opacity:0.4;">|</span>
+                                <span>LOCAL CONTEXT: <strong style="color:#4ADE80;">GOOGLE ISLAMABAD (AUG 2026)</strong></span>
+                                <span style="opacity:0.4;">|</span>
+                                <span>DUE: <strong style="color:#FBBF24;">14 DEC 2026</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Right Stacked 3D-Tilt Presenter Roster -->
+                        <div class="reveal d3" style="display:flex; flex-direction:column; gap:0.75rem;">
+                            <div class="glass-panel tilt-surface accent-bar-blue" style="cursor:pointer;" onclick="presentation.goToSlide(2)">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="kicker c-blue">MEMBER 01 // SLIDES 03–06</span>
+                                    <span style="font-family:var(--font-mono); font-size:0.74rem; color:#93C5FD;">CMS: 508792</span>
+                                </div>
+                                <h3 class="item-title" style="color:#FFFFFF;">Murshad Aziz</h3>
+                                <p class="body-copy" style="font-size:0.84rem;">Topics 1–4: Policies, Hiring, Careers &amp; Perks</p>
+                            </div>
+
+                            <div class="glass-panel tilt-surface accent-bar-green" style="cursor:pointer;" onclick="presentation.goToSlide(6)">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="kicker c-green">MEMBER 02 // SLIDES 07–10</span>
+                                    <span style="font-family:var(--font-mono); font-size:0.74rem; color:#86EFAC;">CMS: 511190</span>
+                                </div>
+                                <h3 class="item-title" style="color:#FFFFFF;">Manahil Faran</h3>
+                                <p class="body-copy" style="font-size:0.84rem;">Topics 5–8: Retirement, g2g, Ethics &amp; Grievance</p>
+                            </div>
+
+                            <div class="glass-panel tilt-surface accent-bar-red" style="cursor:pointer;" onclick="presentation.goToSlide(10)">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="kicker c-red">MEMBER 03 // SLIDES 11–16</span>
+                                    <span style="font-family:var(--font-mono); font-size:0.74rem; color:#FCA5A5;">CMS: 503823</span>
+                                </div>
+                                <h3 class="item-title" style="color:#FFFFFF;">Danyal Aqeel</h3>
+                                <p class="body-copy" style="font-size:0.84rem;">Topics 9–13: Talent, HRIS, Pakistan Law &amp; Disputes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 02: WHAT WE WILL BE COVERING (SWISS INDEX + COUNTERS)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="02 · Coverage Roadmap" data-owner="All Members" data-color="#111827" data-notes="Here is our complete 13-function coverage across Murshad Aziz, Manahil Faran, and Danyal Aqeel, grounded in Alphabet’s global footprint and Google’s 18 August 2026 Islamabad office inauguration.">
+            <span class="watermark-num">02</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left"><span>EXECUTIVE INDEX // WHAT WE WILL BE COVERING</span></div>
+                        <span class="owner-tag tag-ink">13 CORE HR FUNCTIONS</span>
+                    </div>
+
+                    <div class="heading-bar reveal d2">
+                        <h2 class="slide-h2">Google "People Operations" &amp; August 2026 Pakistan Milestone</h2>
+                        <div style="display:flex; gap:1.5rem; font-family:var(--font-mono);">
+                            <div><strong style="font-size:1.3rem; color:var(--sig-blue);" class="kinetic-val" data-target="183">183</strong><strong style="color:var(--sig-blue);">K+</strong><div style="font-size:0.64rem; color:var(--ink-muted);">ALPHABET STAFF</div></div>
+                            <div><strong style="font-size:1.3rem; color:var(--sig-green);" class="kinetic-val" data-target="50">50</strong><strong style="color:var(--sig-green);">+</strong><div style="font-size:0.64rem; color:var(--ink-muted);">COUNTRIES</div></div>
+                            <div><strong style="font-size:1.3rem; color:var(--sig-red);">18 AUG 2026</strong><div style="font-size:0.64rem; color:var(--ink-muted);">ISLAMABAD OFFICE</div></div>
+                        </div>
+                    </div>
+
+                    <!-- Asymmetric Hairline Index (No Generic 3-Equal-Card Cliché) -->
+                    <div class="reveal d3" style="border-top:2px solid var(--ink);">
+                        <div style="display:grid; grid-template-columns: 270px 1fr auto; gap:1rem; align-items:center; padding:clamp(0.75rem, 1.5vh, 1.2rem) 0.5rem; border-bottom:1px solid var(--paper-line); cursor:pointer;" onclick="presentation.goToSlide(2)">
+                            <div>
+                                <span class="kicker c-blue">PART 01 // SLIDES 03–06</span>
+                                <h3 class="item-title">Murshad Aziz <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">(508792)</span></h3>
+                            </div>
+                            <p style="font-family:var(--font-serif); font-size:clamp(1.1rem, 1.6vw, 1.45rem); color:var(--ink);">HR Policies &nbsp;·&nbsp; Hiring Process &nbsp;·&nbsp; Career Growth &nbsp;·&nbsp; Employee Benefits</p>
+                            <span class="kicker c-blue">OPEN →</span>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 270px 1fr auto; gap:1rem; align-items:center; padding:clamp(0.75rem, 1.5vh, 1.2rem) 0.5rem; border-bottom:1px solid var(--paper-line); cursor:pointer;" onclick="presentation.goToSlide(6)">
+                            <div>
+                                <span class="kicker c-green">PART 02 // SLIDES 07–10</span>
+                                <h3 class="item-title">Manahil Faran <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">(511190)</span></h3>
+                            </div>
+                            <p style="font-family:var(--font-serif); font-size:clamp(1.1rem, 1.6vw, 1.45rem); color:var(--ink);">Retirement Benefits &nbsp;·&nbsp; Training and Development &nbsp;·&nbsp; Ethics &nbsp;·&nbsp; Grievance Procedure</p>
+                            <span class="kicker c-green">OPEN →</span>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 270px 1fr auto; gap:1rem; align-items:center; padding:clamp(0.75rem, 1.5vh, 1.2rem) 0.5rem; border-bottom:1px solid var(--paper-line); cursor:pointer;" onclick="presentation.goToSlide(10)">
+                            <div>
+                                <span class="kicker c-red">PART 03 // SLIDES 11–16</span>
+                                <h3 class="item-title">Danyal Aqeel <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">(503823)</span></h3>
+                            </div>
+                            <p style="font-family:var(--font-serif); font-size:clamp(1.1rem, 1.6vw, 1.45rem); color:var(--ink);">Talent Hunt &nbsp;·&nbsp; HR Portals &nbsp;·&nbsp; Employee Handbook &nbsp;·&nbsp; Labour Laws &nbsp;·&nbsp; Industrial Disputes</p>
+                            <span class="kicker c-red">OPEN →</span>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Alphabet FY2025 Form 10-K; PID / Arab News (18 Aug 2026, Google Pakistan Islamabad Office).</span>
+                        <span>SLIDE 02 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 03: HR POLICIES (MURSHAD AZIZ • SWISS 2x2 MATRIX)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="03 · HR Policies" data-owner="Murshad Aziz · 508792" data-color="#2558D4" data-notes="Murshad Aziz (508792) — Topic 1: Google translates Project Oxygen and Project Aristotle into formal policies: 3-2 hybrid work with up to 4 WFA weeks (and 50-mile office return rules in 2025-26), 5-tier GRAD ratings with voluntary buyouts, and strict Respect anti-harassment rules.">
+            <span class="watermark-num">03</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-blue"><span>TOPIC 01 / 13 // STRATEGIC HRM</span></div>
+                        <span class="owner-tag tag-blue">MURSHAD AZIZ | CMS: 508792</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">HR Policies &amp; 2025–2026 Workforce Shifts</h2>
+
+                    <div class="swiss-matrix reveal d3">
+                        <div class="swiss-cell" style="background:rgba(37,88,212,0.045);">
+                            <span class="kicker c-blue">INTERNAL ANALYTICS RESEARCH</span>
+                            <h3 class="item-title">Oxygen &amp; Aristotle</h3>
+                            <ul class="clean-list">
+                                <li><strong>Project Oxygen:</strong> Coaching beats micromanaging. Good managers guide and coach their team instead of controlling every small thing.</li>
+                                <li><strong>Project Aristotle:</strong> Psychological safety is the #1 driver of team effectiveness. Teams work best when people feel safe to speak up, ask questions and admit mistakes.</li>
+                            </ul>
+                        </div>
+
+                        <div class="swiss-cell">
+                            <span class="kicker c-blue">WORKPLACE FLEXIBILITY</span>
+                            <h3 class="item-title">3–2 Hybrid &amp; WFA Rules</h3>
+                            <ul class="clean-list">
+                                <li>Employees usually work 3 days in the office and 2 from home, depending on the job.</li>
+                                <li>They can also work from another location for up to 4 weeks a year.</li>
+                                <li>In 2025–26, some remote staff living within 50 miles of an office were told to start coming in.</li>
+                            </ul>
+                        </div>
+
+                        <div class="swiss-cell">
+                            <span class="kicker c-blue">PERFORMANCE &amp; RESTRUCTURING</span>
+                            <h3 class="item-title">5-Tier GRAD &amp; Buyouts</h3>
+                            <ul class="clean-list">
+                                <li><strong>GRAD (since May 2022):</strong> Employees get one of 5 performance ratings each year.</li>
+                                <li><strong>Top performers (2025–26):</strong> They get more company shares (equity).</li>
+                                <li><strong>Voluntary buyouts:</strong> Some staff in HR (PeopleOps) and sales/business (GBO) were offered money to leave by choice.</li>
+                            </ul>
+                        </div>
+
+                        <div class="swiss-cell">
+                            <span class="kicker c-blue">FEB 2025 COMPLIANCE SHIFT</span>
+                            <h3 class="item-title">Workplace Conduct</h3>
+                            <ul class="clean-list">
+                                <li><strong>Respect rules:</strong> Harassment is still strictly against Google's rules.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google re:Work (Project Oxygen/Aristotle); Alphabet 10-K (2026); The Guardian (Feb 2025 DEI update).</span>
+                        <span>SLIDE 03 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 04: 6-STAGE HIRING + SVG ANIMATED FUNNEL (MURSHAD)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="04 · Hiring Procedure" data-owner="Murshad Aziz · 508792" data-color="#2558D4" data-notes="Murshad Aziz (508792) — Topic 2: Click any of the 6 stages on stage to animate the SVG pipeline progress bar and highlight Google’s selection metrics—including dropping brainteasers, restoring in-person coding rounds in 2025-26, and independent Hiring Committees.">
+            <span class="watermark-num">04</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-blue"><span>TOPIC 02 / 13 // SELECTION FUNNEL</span></div>
+                        <span class="owner-tag tag-blue">MURSHAD AZIZ | CMS: 508792</span>
+                    </div>
+                    <div class="heading-bar reveal d2">
+                        <h2 class="slide-h2">Structured 6-Stage Employment Procedure</h2>
+                        <span class="kicker c-blue">CLICK STAGES 01–06 TO TRACE PIPELINE</span>
+                    </div>
+
+                    <!-- Interactive SVG Pipeline Line Drawing -->
+                    <div class="funnel-track reveal d2">
+                        <span id="funnelStageTag" style="color:#60A5FA; font-weight:700; min-width:120px;">STAGE 05 / 06</span>
+                        <svg viewBox="0 0 600 18" style="flex:1; height:18px; min-width:140px;">
+                            <line x1="12" y1="9" x2="588" y2="9" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-linecap="round"/>
+                            <line id="funnelProgressLine" x1="12" y1="9" x2="472" y2="9" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round" style="transition: all 0.45s cubic-bezier(0.16,1,0.3,1);"/>
+                            <circle cx="12" cy="9" r="5" fill="#60A5FA"/><circle cx="127" cy="9" r="5" fill="#60A5FA"/>
+                            <circle cx="242" cy="9" r="5" fill="#60A5FA"/><circle cx="357" cy="9" r="5" fill="#60A5FA"/>
+                            <circle cx="472" cy="9" r="6" fill="#FBBF24"/><circle cx="588" cy="9" r="5" fill="#475569"/>
+                        </svg>
+                        <span id="funnelMetric" style="color:#E2E8F0;">Separate Peer Committee</span>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:clamp(0.5rem, 1vw, 0.9rem);" class="reveal d3" id="hiringCards">
+                        <div class="paper-card accent-bar-blue clickable" onclick="setFunnel(0, this)">
+                            <span class="kicker c-blue">01 // RECRUITMENT</span>
+                            <h3 class="item-title">Careers &amp; Referrals</h3>
+                            <ul class="clean-list">
+                                <li>Candidates <strong>apply online</strong> or get an <strong>employee referral</strong>.</li>
+                                <li>Google looks for resumes that show <strong>results</strong>, not just duties.</li>
+                            </ul>
+                        </div>
+                        <div class="paper-card accent-bar-blue clickable" onclick="setFunnel(1, this)">
+                            <span class="kicker c-blue">02 // SCREENING</span>
+                            <h3 class="item-title">Recruiter Call</h3>
+                            <ul class="clean-list">
+                                <li>A recruiter has a <strong>short 20–30 minute call</strong> with the candidate.</li>
+                                <li>Checks that <strong>qualifications match the job</strong> and location eligibility.</li>
+                            </ul>
+                        </div>
+                        <div class="paper-card accent-bar-blue clickable" onclick="setFunnel(2, this)">
+                            <span class="kicker c-blue">03 // ASSESSMENT</span>
+                            <h3 class="item-title">Coding / Case Test</h3>
+                            <ul class="clean-list">
+                                <li>Candidates do a <strong>coding test</strong> or a <strong>task related to their job</strong>.</li>
+                                <li>Google <strong>stopped using brainteasers</strong> because data showed they didn't predict performance.</li>
+                            </ul>
+                        </div>
+                        <div class="paper-card accent-bar-blue clickable" onclick="setFunnel(3, this)">
+                            <span class="kicker c-blue">04 // STRUCTURED LOOP</span>
+                            <h3 class="item-title">4 Rubric Pillars</h3>
+                            <ul class="clean-list">
+                                <li><strong>GCA:</strong> problem-solving &nbsp;|&nbsp; <strong>Role Knowledge</strong> &amp; <strong>Leadership</strong>.</li>
+                                <li><strong>Googleyness:</strong> teamwork and openness.</li>
+                            </ul>
+                        </div>
+                        <div class="paper-card tint-blue accent-bar-blue clickable" onclick="setFunnel(4, this)">
+                            <span class="kicker c-blue">05 // GOVERNANCE</span>
+                            <h3 class="item-title">Hiring Committee</h3>
+                            <ul class="clean-list">
+                                <li>A <strong>separate group of employees</strong> reviews interviewers' <strong>written feedback</strong>.</li>
+                                <li>Stops <strong>one manager's personal opinion</strong> from deciding hires.</li>
+                            </ul>
+                        </div>
+                        <div class="paper-card accent-bar-blue clickable" onclick="setFunnel(5, this)">
+                            <span class="kicker c-blue">06 // ONBOARDING</span>
+                            <h3 class="item-title">Offer &amp; "Noogler"</h3>
+                            <p class="body-copy"><strong>Pay &amp; GSUs decided:</strong> Salary &amp; Google Stock Units set.<br><strong>Background check:</strong> Past jobs &amp; education verified.</p>
+                        </div>
+                    </div>
+
+                    <div id="hiringTakeaway" class="reveal d4" style="border-left:4px solid var(--sig-blue); padding:0.45rem 0.9rem; background:#FFFFFF; border-radius:0 8px 8px 0;">
+                        <p class="body-copy">Testing all candidates on <strong>job-related tasks using the same scoring guide</strong> makes hiring fairer and more accurate, and <strong>in-person interviews</strong> help reduce cheating with AI.</p>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google Careers ("How we hire", 2026); CNBC / Trak.in (2025 return of in-person coding rounds).</span>
+                        <span>SLIDE 04 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 05: DUAL-TRACK CAREER LADDER (MURSHAD • ASYMMETRIC)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="05 · Career Ladder" data-owner="Murshad Aziz · 508792" data-color="#2558D4" data-notes="Murshad Aziz (508792) — Topic 3: Click any level L3 to L10 to highlight how Google’s dual-track career ladder retains technical specialists up to L10 Google Fellow without forcing them into people management.">
+            <span class="watermark-num">05</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-blue"><span>TOPIC 03 / 13 // CAREER MOBILITY</span></div>
+                        <span class="owner-tag tag-blue">MURSHAD AZIZ | CMS: 508792</span>
+                    </div>
+                    <div class="heading-bar reveal d2">
+                        <h2 class="slide-h2">Dual-Track Career Ladder &amp; Internal Mobility</h2>
+                        <span id="rungNote" class="kicker c-blue">L10 GOOGLE FELLOW: VP-TIER SCIENTIST TRACK</span>
+                    </div>
+
+                    <div class="asym-2 reveal d3">
+                        <div class="paper-card accent-bar-blue">
+                            <h3 class="item-title">Dual Career Ladder (Reported Benchmarks)</h3>
+                            <p style="font-size:var(--small-size); color:var(--ink-muted); margin-bottom:0.2rem;">Retains specialists without forcing people management — click any tier:</p>
+                            <div class="rung" onclick="pickRung('L3–L4: Core engineering & analyst foundation building domain mastery.', this)">
+                                <span class="rung-code">L3 – L4</span>
+                                <p class="body-copy"><strong>Entry to mid-level</strong> (software engineers and analysts building core skills)</p>
+                            </div>
+                            <div class="rung" onclick="pickRung('L5 Senior: Terminal autonomous specialist leading critical deliverables.', this)">
+                                <span class="rung-code">L5</span>
+                                <p class="body-copy"><strong>Senior level</strong> (works independently and leads technical tasks)</p>
+                            </div>
+                            <div class="rung" onclick="pickRung('L6–L7 Fork: Branch into Staff IC or People Manager with equal compensation.', this)">
+                                <span class="rung-code">L6 – L7</span>
+                                <p class="body-copy"><strong>Staff experts or managers</strong> (guide large projects or lead teams)</p>
+                            </div>
+                            <div class="rung" onclick="pickRung('L8–L9 Executive Parity: Principal/Distinguished Engineer = Director tier.', this)">
+                                <span class="rung-code">L8 – L9</span>
+                                <p class="body-copy"><strong>Principal / Distinguished &nbsp;|&nbsp; Director</strong></p>
+                            </div>
+                            <div class="rung active" onclick="pickRung('L10 Google Fellow: Exceptional VP-tier scientist recognition without managing headcount.', this)">
+                                <span class="rung-code">L10</span>
+                                <p class="body-copy"><strong>Google Fellow (Exceptional VP-Tier Scientist)</strong></p>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; justify-content:space-between; border-top:2px solid var(--sig-blue);">
+                            <div style="padding:0.75rem 0; border-bottom:1px solid var(--paper-line);">
+                                <span class="kicker c-blue">HORIZONTAL MOBILITY</span>
+                                <h3 class="item-title" style="margin:0.15rem 0;">Cross-Alphabet Transfers</h3>
+                                <p class="body-copy">Employees can use an internal job board to move to teams like Search, Cloud, YouTube or DeepMind, if their role and tenure make them eligible.</p>
+                            </div>
+                            <div style="padding:0.75rem 0; border-bottom:1px solid var(--paper-line);">
+                                <span class="kicker c-blue">GLOBAL FOOTPRINT</span>
+                                <h3 class="item-title" style="margin:0.15rem 0;">Role-Based International Moves</h3>
+                                <p class="body-copy">Employees can move to another country (Google operates in 50+) if the business needs it, a position is available and visa laws allow it.</p>
+                            </div>
+                            <div style="padding:0.75rem 0;">
+                                <span class="kicker c-blue">HISTORIC CULTURE</span>
+                                <h3 class="item-title" style="margin:0.15rem 0;">"20% Time" Legacy</h3>
+                                <p class="body-copy">Google's "20% Time" let employees work on their own ideas, helping create Gmail and AdSense, but today it is mostly informal and depends on the project.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google Careers (2026); Levels.fyi Public Alphabet Leveling Benchmarks (L3–L10).</span>
+                        <span>SLIDE 05 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 06: FRINGE BENEFITS (MURSHAD • SWISS MATRIX)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="06 · Fringe Benefits" data-owner="Murshad Aziz · 508792" data-color="#2558D4" data-notes="Murshad Aziz (508792) — Topic 4: Wrapping up Part 1 with indirect fringe benefits—24/18 weeks US parental leave, hub clinics & cafes, survivor protection, and Herzberg’s Two-Factor critique on regional disparity. Handing over to Manahil Faran.">
+            <span class="watermark-num">06</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-blue"><span>TOPIC 04 / 13 // INDIRECT REWARDS</span></div>
+                        <span class="owner-tag tag-blue">MURSHAD AZIZ | CMS: 508792</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">Fringe Benefits &amp; Herzberg Two-Factor Critique</h2>
+
+                    <div class="swiss-matrix reveal d3">
+                        <div class="swiss-cell">
+                            <span class="kicker c-blue" style="font-size:0.95rem;">24 / 18 WEEKS (US)</span>
+                            <h3 class="item-title">Paid Parental &amp; Bonding Leave</h3>
+                            <p class="body-copy"><strong>24 weeks</strong> for parents who give birth and <strong>18 weeks</strong> for other parents, including 12 weeks for adoption or surrogacy bonding. It differs in other countries.</p>
+                        </div>
+                        <div class="swiss-cell">
+                            <span class="kicker c-blue" style="font-size:0.95rem;">HUB-DEPENDENT</span>
+                            <h3 class="item-title">Campus Wellness &amp; Cafes</h3>
+                            <p class="body-copy">Large offices offer <strong>doctors, mental health support, gyms, snack kitchens and shuttle buses</strong>.</p>
+                        </div>
+                        <div class="swiss-cell">
+                            <span class="kicker c-blue" style="font-size:0.95rem;">50% × 10 YRS (US)</span>
+                            <h3 class="item-title">Survivor Spouse Protection</h3>
+                            <p class="body-copy">If an employee dies, the spouse has reportedly received <strong>50% of their salary for 10 years</strong>, and the employee's company shares become available immediately.</p>
+                        </div>
+                        <div class="swiss-cell" style="background:rgba(37,88,212,0.055);">
+                            <span class="kicker c-blue" style="font-size:0.95rem;">CRITICAL HRM LENS</span>
+                            <h3 class="item-title">Herzberg &amp; Regional Disparity</h3>
+                            <p class="body-copy">These perks <strong>reduce job dissatisfaction</strong>, but benefits are <strong>not equal</strong> for US headquarters staff, local offices like Islamabad and contractors.</p>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google US Benefits (since 2022 expansion); Herzberg (1959) Two-Factor Theory.</span>
+                        <span>SLIDE 06 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 07: RETIREMENT + LIVE 401(K) SVG CALCULATOR (MANAHIL)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="07 · Retirement & EOBI" data-owner="Manahil Faran · 511190" data-color="#167A48" data-notes="Manahil Faran (511190) — Topic 5: Drag the live 401(k) slider on stage to show Alphabet’s 2025 SEC match formula ($11,750 max instant match) with the animated stacked SVG bar, then contrast with GSU stock units, HSAs, and Pakistan’s mandatory EOBI & gratuity.">
+            <span class="watermark-num">07</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-green"><span>TOPIC 05 / 13 // DEFERRED REWARDS</span></div>
+                        <span class="owner-tag tag-green">MANAHIL FARAN | CMS: 511190</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">Retirement, Equity &amp; Pakistan EOBI Comparison</h2>
+
+                    <div class="asym-2 reveal d3">
+                        <!-- Left: Live 401(k) Match Studio + 2025 SEC Details -->
+                        <div class="paper-card accent-bar-green">
+                            <span class="kicker c-green">1. US RETIREMENT SAVINGS // UP TO $11,750 / YEAR (2025)</span>
+                            <h3 class="item-title">Discretionary 401(k) Match &amp; Live Simulator</h3>
+                            <ul class="clean-list" style="font-size:clamp(0.72rem, 0.92vw, 0.88rem);">
+                                <li>Matches whichever is bigger: <strong>100% of first $3,000</strong> saved, or <strong>50% of up to $23,500</strong> (max <strong>$11,750</strong>), with <strong>100% instant vesting</strong> &amp; tax-free <strong>Roth option</strong>.</li>
+                            </ul>
+
+                            <!-- Interactive SVG Stacked Contribution Bar -->
+                            <div style="margin-top:0.35rem; padding:0.7rem 0.85rem; border-radius:10px; background:var(--obsidian); color:#F8FAFC;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; font-family:var(--font-mono); font-size:0.72rem;">
+                                    <span style="color:#86EFAC;">EMPLOYEE CONTRIBUTION</span>
+                                    <span id="k401TotalLabel" style="color:#FFFFFF; font-weight:700;">TOTAL: $35,250 / YR</span>
+                                </div>
+                                <input type="range" id="k401Input" min="0" max="23500" step="500" value="23500" oninput="update401k(this.value)" style="width:100%; margin:0.45rem 0; accent-color:#4ADE80; cursor:pointer;">
+                                <div style="height:10px; border-radius:999px; background:rgba(255,255,255,0.12); display:flex; overflow:hidden;">
+                                    <div id="barEmp" style="width:66.7%; background:#60A5FA; transition:width 0.25s ease;"></div>
+                                    <div id="barMatch" style="width:33.3%; background:#4ADE80; transition:width 0.25s ease;"></div>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.7rem; margin-top:0.38rem; color:#CBD5E1;">
+                                    <span id="lblEmp">Employee: $23,500</span>
+                                    <span id="lblMatch" style="color:#4ADE80; font-weight:700;">Google Match: +$11,750</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: GSU Equity + HSA Stack -->
+                        <div style="display:flex; flex-direction:column; gap:var(--element-gap);">
+                            <div class="paper-card accent-bar-green">
+                                <span class="kicker c-green">2. LONG-TERM EQUITY // GSU GRANTS</span>
+                                <h3 class="item-title">Alphabet Stock Units</h3>
+                                <p class="body-copy">Employees get <strong>new Alphabet Class C stock units each year</strong> (gradual <strong>vesting</strong>) to build wealth &amp; retention. <strong>Not a defined-benefit pension:</strong> value moves with share price.</p>
+                            </div>
+                            <div class="paper-card accent-bar-green">
+                                <span class="kicker c-green">3. HEALTH &amp; GLOBAL // HSAs</span>
+                                <h3 class="item-title">Health Savings Accounts</h3>
+                                <p class="body-copy"><strong>US tax-advantaged account</strong> for medical costs; unused money <strong>carries forward into retirement</strong>. Offices outside the US follow <strong>country-specific plans</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="paper-card tint-green reveal d4" style="border-left:4px solid var(--sig-green); padding:0.55rem 0.95rem;">
+                        <span class="kicker c-green">PAKISTAN HRM COMPARISON (ISLAMABAD OFFICE CONTEXT)</span>
+                        <p class="body-copy"><strong>US:</strong> save money for old age, and Google adds more. &nbsp;|&nbsp; <strong>Pakistan:</strong> By law, workers get support through an <strong>EOBI pension</strong>, plus <strong>money when leaving (gratuity)</strong> or a <strong>savings fund</strong>.</p>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Alphabet Inc. FY2025 SEC Form 10-K ($11,750 max 401k match); Pakistan EOBI Act 1976.</span>
+                        <span>SLIDE 07 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 08: EMPLOYEE TRAINING & KIRKPATRICK (MANAHIL)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="08 · Training & Evaluation" data-owner="Manahil Faran · 511190" data-color="#167A48" data-notes="Manahil Faran (511190) — Topic 6: Google’s volunteer peer network g2g delivers most internal courses alongside Project Oxygen coaching, tuition support, and Grow with Google—evaluated across Kirkpatrick’s 4 levels.">
+            <span class="watermark-num">08</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-green"><span>TOPIC 06 / 13 // HUMAN CAPITAL</span></div>
+                        <span class="owner-tag tag-green">MANAHIL FARAN | CMS: 511190</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">Employee Training <span class="editorial-italic">and</span> Evaluation</h2>
+
+                    <div class="split-2 reveal d2" style="border-top:2px solid var(--sig-green); border-bottom:1px solid var(--paper-line); padding:0.65rem 0;">
+                        <div>
+                            <span class="kicker c-green">PEER-LED LEARNING // g2g</span>
+                            <h3 class="item-title">Googler-to-Googler (g2g)</h3>
+                            <p class="body-copy"><strong>Employee volunteers</strong> deliver most internal courses. Key areas include <strong>GenAI, cloud security and leadership</strong>.</p>
+                        </div>
+                        <div style="border-left:1px solid var(--paper-line); padding-left:1rem;">
+                            <span class="kicker c-green">PROFESSIONAL GROWTH &amp; LABS</span>
+                            <h3 class="item-title">Oxygen, Tuition &amp; Grow with Google</h3>
+                            <p class="body-copy"><strong>Project Oxygen:</strong> coaching for <strong>manager effectiveness</strong> &nbsp;|&nbsp; <strong>Tuition support:</strong> job-related education &nbsp;|&nbsp; <strong>Grow with Google:</strong> digital &amp; career skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="bento-4 reveal d3">
+                        <div class="paper-card accent-bar-green clickable" onclick="this.classList.toggle('tint-green')">
+                            <span class="kicker c-green">LEVEL 1 // REACTION</span>
+                            <h3 class="item-title">Learner Feedback</h3>
+                            <p class="body-copy">Participants <strong>rate g2g sessions immediately afterwards</strong>, helping Google <strong>monitor and improve course quality</strong>.</p>
+                        </div>
+                        <div class="paper-card accent-bar-green clickable" onclick="this.classList.toggle('tint-green')">
+                            <span class="kicker c-green">LEVEL 2 // LEARNING</span>
+                            <h3 class="item-title">Applied Skill Labs</h3>
+                            <p class="body-copy"><strong>Practical AI and coding sprints</strong>, along with <strong>technical certifications</strong>, check whether employees have <strong>mastered the skills</strong>.</p>
+                        </div>
+                        <div class="paper-card tint-green accent-bar-green clickable" onclick="this.classList.toggle('tint-green')">
+                            <span class="kicker c-green">LEVEL 3 // BEHAVIOR</span>
+                            <h3 class="item-title">Upward Surveys</h3>
+                            <p class="body-copy"><strong>Manager Feedback surveys held twice a year</strong> show whether managers are <strong>applying their leadership training at work</strong>.</p>
+                        </div>
+                        <div class="paper-card accent-bar-green clickable" onclick="this.classList.toggle('tint-green')">
+                            <span class="kicker c-green">LEVEL 4 // RESULTS</span>
+                            <h3 class="item-title">Retention &amp; Mobility</h3>
+                            <p class="body-copy">Training success is measured through <strong>internal promotion rates</strong> and <strong>how quickly teams become more productive</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google re:Work ("Googler-to-Googler"); Kirkpatrick (1994) Four-Level Training Model.</span>
+                        <span>SLIDE 08 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 09: ETHICS & AI SHIFT (MANAHIL • EDITORIAL MATRIX)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="09 · Code of Conduct & AI" data-owner="Manahil Faran · 511190" data-color="#167A48" data-notes="Manahil Faran (511190) — Topic 7: Google’s July 2026 Code of Conduct governs privacy, respect, anti-bribery (FCPA), and supplier standards—while February 2025 saw Google remove its 2018 pledge against weapons and surveillance AI.">
+            <span class="watermark-num">09</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-green"><span>TOPIC 07 / 13 // CORPORATE ETHICS</span></div>
+                        <span class="owner-tag tag-green">MANAHIL FARAN | CMS: 511190</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">Google Code of Conduct (July 2026) &amp; AI Principles Shift</h2>
+
+                    <div class="reveal d2" style="background:var(--obsidian); color:#FFFFFF; border-radius:10px; padding:0.65rem 1.1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                        <span style="font-family:var(--font-serif); font-size:1.35rem;">Google Codes of Conduct</span>
+                        <span style="font-family:var(--font-mono); font-size:0.74rem; color:#86EFAC;">UPDATED 16 JULY 2026 // EMPLOYEES &amp; EXTENDED WORKFORCE</span>
+                    </div>
+
+                    <div class="swiss-matrix reveal d3">
+                        <div class="swiss-cell">
+                            <span class="kicker c-green">01 // USER TRUST</span>
+                            <h3 class="item-title">Data Privacy &amp; Security</h3>
+                            <ul class="clean-list">
+                                <li><strong>Need-to-Know:</strong> access only for work &nbsp;|&nbsp; <strong>Access logs:</strong> track data views</li>
+                                <li><strong>Encryption:</strong> protects data with code &nbsp;|&nbsp; <strong>Confidentiality:</strong> keeps user info private</li>
+                            </ul>
+                        </div>
+                        <div class="swiss-cell">
+                            <span class="kicker c-green">02 // WORKPLACE RESPECT</span>
+                            <h3 class="item-title">Anti-Harassment &amp; Suppliers</h3>
+                            <ul class="clean-list">
+                                <li><strong>Zero tolerance:</strong> no discrimination allowed</li>
+                                <li><strong>Supplier Code:</strong> suppliers cannot use forced labor</li>
+                            </ul>
+                        </div>
+                        <div class="swiss-cell">
+                            <span class="kicker c-green">03 // FINANCIAL INTEGRITY</span>
+                            <h3 class="item-title">Conflicts &amp; Anti-Bribery</h3>
+                            <ul class="clean-list">
+                                <li><strong>Conflict of interest:</strong> disclose personal interests affecting work decisions</li>
+                                <li><strong>FCPA:</strong> US law banning bribes &nbsp;|&nbsp; <strong>Trading bans:</strong> no insider share trading</li>
+                            </ul>
+                        </div>
+                        <div class="swiss-cell" style="background:var(--sig-amber-tint);">
+                            <span class="kicker c-amber">04 // CRITICAL 2025 SHIFT</span>
+                            <h3 class="item-title">AI Principles Reversal (Feb 2025)</h3>
+                            <ul class="clean-list">
+                                <li>Google <strong>removed its 2018 pledge</strong> not to use AI for <strong>weapons or surveillance</strong>.</li>
+                                <li>This caused <strong>ethical concerns among some employees</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google Code of Conduct (updated 16 July 2026); Alphabet Code; The Guardian (Feb 2025 AI shift).</span>
+                        <span>SLIDE 09 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 10: GRIEVANCE PROCEDURE (MANAHIL)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="10 · Grievance Procedure" data-owner="Manahil Faran · 511190" data-color="#167A48" data-notes="Manahil Faran (511190) — Topic 8: Google’s 4-stage grievance system combines open-door managers, the 24/7 Alphabet Helpline, impartial ER investigations, and anti-retaliation rules—paired in Islamabad with Pakistan’s Workplace Harassment Act 2010. Over to Danyal Aqeel.">
+            <span class="watermark-num">10</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-green"><span>TOPIC 08 / 13 // PROCEDURAL JUSTICE</span></div>
+                        <span class="owner-tag tag-green">MANAHIL FARAN | CMS: 511190</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">Grievance Procedure &amp; Pakistan Harassment Act Parallel</h2>
+
+                    <div class="bento-4 reveal d3">
+                        <div class="paper-card accent-bar-green">
+                            <span class="kicker c-green">STEP 01 // INFORMAL</span>
+                            <h3 class="item-title">Manager</h3>
+                            <p class="body-copy">Employees can <strong>discuss a concern directly</strong> with their <strong>line manager</strong> or <strong>People Partner</strong> under an <strong>open-door</strong> approach.</p>
+                        </div>
+                        <div class="paper-card accent-bar-green">
+                            <span class="kicker c-green">STEP 02 // HELPLINE</span>
+                            <h3 class="item-title">Alphabet Helpline</h3>
+                            <p class="body-copy">Report concerns <strong>confidentially, 24/7, by web portal or phone</strong>, and stay <strong>anonymous</strong> where the law allows.</p>
+                        </div>
+                        <div class="paper-card accent-bar-green">
+                            <span class="kicker c-green">STEP 03 // INQUIRY</span>
+                            <h3 class="item-title">ER Investigation</h3>
+                            <p class="body-copy">The <strong>Employee Relations (ER)</strong> team <strong>interviews those involved</strong> and <strong>reviews the evidence</strong> without taking sides.</p>
+                        </div>
+                        <div class="paper-card accent-bar-green">
+                            <span class="kicker c-green">STEP 04 // SAFEGUARD</span>
+                            <h3 class="item-title">No Retaliation</h3>
+                            <p class="body-copy">The Code <strong>bans punishing employees</strong> who <strong>honestly report wrongdoing</strong> (good-faith whistleblowers), even if unproven.</p>
+                        </div>
+                    </div>
+
+                    <div class="paper-card tint-green reveal d4" style="border-left:4px solid var(--sig-green);">
+                        <span class="kicker c-green">PAKISTAN STATUTORY PARALLEL // WORKPLACE HARASSMENT ACT 2010</span>
+                        <p class="body-copy">Google's Islamabad office must follow the <strong>Workplace Harassment Act 2010</strong>: A <strong>3-member committee</strong> (at least one woman) investigates complaints; <strong>conduct rules must be displayed</strong> at work; decisions can be <strong>appealed to the Ombudsperson</strong>.</p>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google Code of Conduct (16 July 2026, Alphabet Helpline); Pakistan Workplace Harassment Act 2010.</span>
+                        <span>SLIDE 10 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 11: TALENT HUNT (DANYAL AQEEL • SWISS MATRIX)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="11 · Talent Hunt" data-owner="Danyal Aqeel · 503823" data-color="#C53030" data-notes="Danyal Aqeel (503823) — Topic 9: Separating direct hiring (APM rotational program and regional STEP internships) from open-source outreach (GSoC—not a guaranteed Google job) plus Google Pakistan’s 350,000 Career Certificates (July 2026) and free student Gemini access (Aug 2026).">
+            <span class="watermark-num">11</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-red"><span>TOPIC 09 / 13 // TALENT PIPELINES</span></div>
+                        <span class="owner-tag tag-red">DANYAL AQEEL | CMS: 503823</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">Talent Hunt: Direct Hiring vs. Ecosystem Outreach</h2>
+
+                    <div class="swiss-matrix reveal d3">
+                        <div class="swiss-cell">
+                            <span class="kicker c-red">1. GRADUATE HIRING</span>
+                            <h3 class="item-title">Associate Product Manager (APM)</h3>
+                            <p class="body-copy">A <strong>competitive 2-year program</strong> where future product leaders <strong>rotate between roles</strong>, with recruitment in <strong>late 2026 for 2027 graduates</strong>.</p>
+                        </div>
+                        <div class="swiss-cell">
+                            <span class="kicker c-red">2. REGIONAL INTERNSHIPS</span>
+                            <h3 class="item-title">STEP &amp; SWE Internships</h3>
+                            <p class="body-copy">Internships for <strong>first- and second-year computer science students</strong>, offered mainly in <strong>North America and selected Google locations</strong>.</p>
+                        </div>
+                        <div class="swiss-cell">
+                            <span class="kicker c-red">3. OPEN-SOURCE MENTORSHIP</span>
+                            <h3 class="item-title">Google Summer of Code (GSoC)</h3>
+                            <p class="body-copy">An <strong>open-source mentorship program</strong> where students work on real projects with experienced mentors. Open to <strong>Pakistani students</strong>. It is <strong>mentorship, not a guaranteed Google job</strong>.</p>
+                        </div>
+                        <div class="swiss-cell" style="background:var(--sig-red-tint);">
+                            <span class="kicker c-red">4. PAKISTAN &amp; CAMPUS</span>
+                            <h3 class="item-title">Google in Pakistan: Campus &amp; Skills</h3>
+                            <ul class="clean-list">
+                                <li><strong>GDG on Campus:</strong> student tech groups &nbsp;|&nbsp; <strong>PhD Fellowships:</strong> doctoral researchers</li>
+                                <li><strong>Career Certificates:</strong> 350,000 announced in July 2026 (150,000 new scholarships)</li>
+                                <li><strong>Gemini for students:</strong> free access announced in Aug 2026</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google Careers APM (2026); Official GSoC FAQ; ProPakistani (16 Jul 2026); Express Tribune (Aug 2026).</span>
+                        <span>SLIDE 11 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 12: HR PORTALS & HANDBOOK (DANYAL AQEEL)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="12 · Portals & Handbook" data-owner="Danyal Aqeel · 503823" data-color="#C53030" data-notes="Danyal Aqeel (503823) — Topics 10 & 11: Contrasting public websites (Google Careers, re:Work) with Google’s private internal Moma HRIS, and breaking down the 5 pillars of Google’s locale-specific Employee Handbooks cited in the July 2026 Code of Conduct.">
+            <span class="watermark-num">12</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-red"><span>TOPICS 10 &amp; 11 / 13 // HRIS &amp; POLICY</span></div>
+                        <span class="owner-tag tag-red">DANYAL AQEEL | CMS: 503823</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">HR Portals (HRIS) &amp; Locale-Specific Employee Handbook</h2>
+
+                    <div class="split-2 reveal d3">
+                        <div class="paper-card accent-bar-red">
+                            <span class="kicker c-red">TOPIC 10 // PUBLIC PORTALS VS. INTERNAL HRIS</span>
+                            <h3 class="item-title">Public Websites</h3>
+                            <ul class="clean-list">
+                                <li><strong>Google Careers:</strong> search for jobs by role and location, prepare for interviews and ask for disability support.</li>
+                                <li><strong>re:Work:</strong> free guides on using data to manage people.</li>
+                            </ul>
+                            <h3 class="item-title" style="margin-top:0.45rem;">Internal System (Google Employees Only)</h3>
+                            <ul class="clean-list">
+                                <li><strong>Moma:</strong> Google's private internal website.</li>
+                                <li><strong>Employee Self-Service (ESS):</strong> check payslips, company share (GSU) schedules, performance (GRAD) reviews, take g2g courses &amp; apply internally.</li>
+                            </ul>
+                        </div>
+
+                        <div class="paper-card tint-amber accent-bar-amber">
+                            <span class="kicker c-amber">TOPIC 11 // LOCALE-SPECIFIC HANDBOOK</span>
+                            <h3 class="item-title">July 2026 Code Handbook Pillars</h3>
+                            <p class="body-copy">Refers staff to a <strong>handbook for their own country or location</strong>:</p>
+                            <ul class="clean-list">
+                                <li><strong>1. Equal treatment:</strong> fair opportunities and no harassment</li>
+                                <li><strong>2. Work arrangements:</strong> employee type, office attendance &amp; WFA limits</li>
+                                <li><strong>3. Leave:</strong> public holidays, PTO, parental &amp; sick leave under local rules</li>
+                                <li><strong>4. Company information:</strong> need-to-know access, IP protection &amp; no insider trading</li>
+                                <li><strong>5. Safety and reporting:</strong> safe workplace &amp; zero punishment via Alphabet Helpline</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: google.com/about/careers; re:Work; Google Code of Conduct (16 July 2026, Locale Handbook Clause).</span>
+                        <span>SLIDE 12 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 13: LABOUR LAWS + JURISDICTION SWITCHER (DANYAL)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="13 · US vs Pakistan Laws" data-owner="Danyal Aqeel · 503823" data-color="#C53030" data-notes="Danyal Aqeel (503823) — Topic 12: Click the Jurisdiction Switcher top-right to isolate US HQ vs. Pakistan (ICT)! Under the Territorial Principle, Islamabad staff follow Pakistan’s Rs 40,700 minimum wage (from 1 Jul 2026), IRA 2012, Standing Orders, Harassment Act, and EOBI.">
+            <span class="watermark-num">13</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-red"><span>TOPIC 12 / 13 // COMPARATIVE LABOUR LAW</span></div>
+                        <span class="owner-tag tag-red">DANYAL AQEEL | CMS: 503823</span>
+                    </div>
+                    <div class="heading-bar reveal d2">
+                        <h2 class="slide-h2">Main Labour Laws: US HQ vs. Pakistan (Islamabad / 2026)</h2>
+                        <div class="seg-group">
+                            <button class="seg-btn active" onclick="setLawFilter('both', this)">COMPARE BOTH</button>
+                            <button class="seg-btn" onclick="setLawFilter('us', this)">US HQ</button>
+                            <button class="seg-btn" onclick="setLawFilter('pk', this)">PAKISTAN (ICT)</button>
+                        </div>
+                    </div>
+
+                    <p class="body-copy reveal d2"><strong class="c-red">Territorial Principle:</strong> Employees follow the <strong>labour laws of the place where they work (jurisdiction)</strong>, not where the company is based.</p>
+
+                    <table class="law-table reveal d3" id="lawTable">
+                        <thead>
+                            <tr>
+                                <th style="width:18%;">Area</th>
+                                <th style="width:34%;">US Federal Framework</th>
+                                <th style="width:48%;">Pakistan / Islamabad (ICT)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pay</strong></td>
+                                <td class="col-us"><strong>FLSA:</strong> minimum wage and overtime</td>
+                                <td class="col-pk"><strong>Minimum Wages law:</strong> Rs 40,700 minimum (Islamabad, from 1 Jul 2026). Wages Act: pay on time</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unions</strong></td>
+                                <td class="col-us"><strong>NLRA:</strong> workers can organise</td>
+                                <td class="col-pk"><strong>IRA 2012:</strong> workers can form unions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jobs</strong></td>
+                                <td class="col-us"><strong>WARN and FMLA:</strong> layoff notice and family leave</td>
+                                <td class="col-pk"><strong>Standing Orders and Shops Ordinance:</strong> job and termination rules</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Safety &amp; fairness</strong></td>
+                                <td class="col-us"><strong>OSHA, Title VII, ADA:</strong> safety and no discrimination</td>
+                                <td class="col-pk"><strong>Factories and Harassment Acts:</strong> safety and protection</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Retirement</strong></td>
+                                <td class="col-us"><strong>ERISA:</strong> protects retirement plans</td>
+                                <td class="col-pk"><strong>EOBI:</strong> old-age pension</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p class="reveal d4" style="font-size:var(--small-size); font-style:italic; color:var(--ink-muted);">*Note: Post-18th Amendment labour is provincial; Punjab Labour Code 2026 was gazetted 10 Feb 2026 (commencement subject to s.1(3) govt notification).</p>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: US DOL; ICT Labour Dept; WageIndicator (Aug 2026); Constitution of Pakistan; Punjab Labour Code (Act IX, 10 Feb 2026).</span>
+                        <span>SLIDE 13 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 14: INDUSTRIAL RELATIONS TIMELINE 2018-2026 (DANYAL)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="14 · Disputes (2018–2026)" data-owner="Danyal Aqeel · 503823" data-color="#C53030" data-notes="Danyal Aqeel (503823) — Topic 13: Spanning the Nov 2018 Global Walkout (20,000 Googlers ended forced arbitration) through 2025–2026 contractor & AI disputes (YouTube Music, GlobalLogic AI raters, Accenture Flex & DeepMind UK), analyzed via Adams’ Equity Theory.">
+            <span class="watermark-num">14</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-red"><span>TOPIC 13 / 13 // INDUSTRIAL RELATIONS</span></div>
+                        <span class="owner-tag tag-red">DANYAL AQEEL | CMS: 503823</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">Industrial Relations Timeline (2018–2026) &amp; Equity Lens</h2>
+
+                    <div class="bento-4 reveal d3">
+                        <div class="paper-card accent-bar-red clickable" onclick="this.classList.toggle('tint-red')">
+                            <span class="kicker c-red">NOV 2018</span>
+                            <h3 class="item-title">Global Walkout for Real Change</h3>
+                            <p class="body-copy">About <strong>20,000 Googlers walked out</strong> over sexual-misconduct handling. Google then <strong>ended forced arbitration</strong> for harassment claims, changing policy.</p>
+                        </div>
+                        <div class="paper-card accent-bar-red clickable" onclick="this.classList.toggle('tint-red')">
+                            <span class="kicker c-red">APRIL 2025</span>
+                            <h3 class="item-title">YouTube Music (2025)</h3>
+                            <p class="body-copy"><strong>Issue:</strong> contract workers' union wanted talks with Google.<br><strong>Response:</strong> challenged in court; order ended when contract ended.</p>
+                        </div>
+                        <div class="paper-card accent-bar-red clickable" onclick="this.classList.toggle('tint-red')">
+                            <span class="kicker c-red">FEB – AUG/SEP 2025</span>
+                            <h3 class="item-title">GlobalLogic AI Raters</h3>
+                            <p class="body-copy"><strong>Alphabet Workers Union (AWU)</strong> filed a wage-talk complaint (Feb 2025). <strong>Over 200 AI raters</strong> were dismissed in late summer 2025.</p>
+                        </div>
+                        <div class="paper-card accent-bar-red clickable" onclick="this.classList.toggle('tint-red')">
+                            <span class="kicker c-red">2025 – 2026 ONGOING</span>
+                            <h3 class="item-title">Accenture Flex &amp; DeepMind</h3>
+                            <p class="body-copy"><strong>Accenture Flex:</strong> labour case open.<br><strong>Pentagon AI:</strong> employee petitions.<br><strong>DeepMind UK:</strong> 2026 union push.</p>
+                        </div>
+                    </div>
+
+                    <div class="paper-card tint-red reveal d4" style="border-left:4px solid var(--sig-red);">
+                        <span class="kicker c-red">CRITICAL HRM DIAGNOSIS // ADAMS' EQUITY THEORY &amp; EMPLOYEE VOICE</span>
+                        <p class="body-copy">Why disputes continue even with good perks: (1) Full-time Googlers and contractors are treated differently (contractors are about half of the extended workforce). (2) Employees want a say on AI ethics, but Google limits workplace disruption.</p>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Sources: Google Walkout for Real Change (Nov 2018); NLRB Case Dockets (2025); D.C. Cir. (Apr 2025); Bloomberg Law (2025); WashPost (2026).</span>
+                        <span>SLIDE 14 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 15: CONCLUSION (HAIRLINE EDITORIAL BANDS + FILTER)
+             ===================================================== -->
+        <section class="slide slide-light" data-title="15 · Conclusion" data-owner="All Members" data-color="#111827" data-notes="Synthesizing all 13 topics: Google excels in Hiring & Development, Total Rewards, and global ethics—while facing structural limitations in diversity/reward shifts, contractor benefit gaps, and Pakistani labour-law localization.">
+            <span class="watermark-num">15</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left"><span>CRITICAL SYNTHESIS // TOPICS 01–13</span></div>
+                        <span class="owner-tag tag-ink">ALL MEMBERS</span>
+                    </div>
+                    <div class="heading-bar reveal d2">
+                        <h2 class="slide-h2">Conclusion: Strengths vs. Structural HRM Limitations</h2>
+                        <div class="seg-group">
+                            <button class="seg-btn active" onclick="filterSynth('all', this)">BALANCED</button>
+                            <button class="seg-btn" onclick="filterSynth('str', this)">STRENGTHS</button>
+                            <button class="seg-btn" onclick="filterSynth('lim', this)">LIMITATIONS</button>
+                        </div>
+                    </div>
+
+                    <div id="synthBands" class="reveal d3" style="border-top:2px solid var(--ink);">
+                        <div style="display:grid; grid-template-columns: 240px 1fr 1fr; gap:1.25rem; padding:clamp(0.8rem, 1.5vh, 1.25rem) 0.4rem; border-bottom:1px solid var(--paper-line);">
+                            <div>
+                                <span class="kicker c-blue">PILLAR 01 // ANALYTICS</span>
+                                <h3 class="item-title" style="font-family:var(--font-serif); font-size:1.35rem; margin-top:0.2rem;">Hiring and Development</h3>
+                            </div>
+                            <p class="body-copy synth-str"><strong>Strength:</strong> Structured hiring, coaching and peer training build skilled teams.</p>
+                            <p class="body-copy synth-lim"><strong>Limitation:</strong> Changes to diversity targets and performance rewards may affect employee confidence.</p>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 240px 1fr 1fr; gap:1.25rem; padding:clamp(0.8rem, 1.5vh, 1.25rem) 0.4rem; border-bottom:1px solid var(--paper-line);">
+                            <div>
+                                <span class="kicker c-green">PILLAR 02 // TOTAL REWARDS</span>
+                                <h3 class="item-title" style="font-family:var(--font-serif); font-size:1.35rem; margin-top:0.2rem;">Employee Benefits</h3>
+                            </div>
+                            <p class="body-copy synth-str"><strong>Strength:</strong> Retirement matching, company shares and parental leave help retain staff.</p>
+                            <p class="body-copy synth-lim"><strong>Limitation:</strong> Contractors don't receive the same benefits as full-time employees.</p>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 240px 1fr 1fr; gap:1.25rem; padding:clamp(0.8rem, 1.5vh, 1.25rem) 0.4rem; border-bottom:1px solid var(--paper-line);">
+                            <div>
+                                <span class="kicker c-red">PILLAR 03 // GLOCALIZATION</span>
+                                <h3 class="item-title" style="font-family:var(--font-serif); font-size:1.35rem; margin-top:0.2rem;">Global Policies, Local Laws</h3>
+                            </div>
+                            <p class="body-copy synth-str"><strong>Strength:</strong> A common Code of Conduct and Helpline support ethical behaviour.</p>
+                            <p class="body-copy synth-lim"><strong>Limitation:</strong> Policies must be adapted to Pakistani labour laws.</p>
+                        </div>
+                    </div>
+
+                    <div class="source-footer reveal d4">
+                        <span>Theoretical Synthesis: Strategic HRM, Herzberg (1959), Kirkpatrick (1994), Procedural Justice &amp; Adams (1965).</span>
+                        <span>SLIDE 15 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SLIDE 16: PRIMARY REFERENCES & THANK YOU
+             ===================================================== -->
+        <section class="slide slide-dark" data-title="16 · References" data-owner="All Members" data-color="#167A48" data-notes="Here are our verified APA 7th primary references. Thank you, Sir Waseem Ahmad and class!">
+            <span class="watermark-num">16</span>
+            <div class="slide-content">
+                <div class="stage-frame">
+                    <div class="folio-bar reveal d1">
+                        <div class="folio-left c-blue"><span>PRIMARY SOURCES &amp; ACADEMIC REFERENCES (APA 7TH EDITION)</span></div>
+                        <span style="font-family:var(--font-mono); font-size:var(--small-size); color:#94A3B8;">SLIDE 16 / 16</span>
+                    </div>
+                    <h2 class="slide-h2 reveal d2">References</h2>
+
+                    <div class="split-2 reveal d3">
+                        <div class="glass-panel accent-bar-blue">
+                            <ul class="clean-list" style="font-size:clamp(0.72rem, 0.92vw, 0.88rem);">
+                                <li>Alphabet Inc. (2026). Form 10-K Annual Report for FY2025 (Note on 401(k) Savings Plan). U.S. SEC.</li>
+                                <li>Cognizant Tech. Solutions &amp; Google LLC v. NLRB (D.C. Cir. Apr. 2025) (Dismissal for mootness).</li>
+                                <li>Google LLC. (2026, July 16). Google Code of Conduct &amp; Alphabet Helpline.</li>
+                                <li>Google LLC. (2026). Google Careers (How We Hire; APM) &amp; Official GSoC FAQ; Google re:Work.</li>
+                            </ul>
+                        </div>
+                        <div class="glass-panel accent-bar-green">
+                            <ul class="clean-list" style="font-size:clamp(0.72rem, 0.92vw, 0.88rem);">
+                                <li>Govt. of Pakistan / ICT Labour Dept. (2026). Industrial Relations Act 2012; Standing Orders 1968; Workplace Harassment Act 2010; EOBI Act 1976.</li>
+                                <li>Govt. of Punjab. (2026, Feb 10). The Punjab Labour Code 2026 (Act IX of 2026). Punjab Gazette.</li>
+                                <li>National Labor Relations Board (NLRB). (2025–2026). GlobalLogic / Accenture Flex Case Dockets.</li>
+                                <li>Press Information Dept. / Arab News. (2026, Aug 18). PM inaugurates Google's first Pakistan office in Islamabad.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel reveal d4" style="text-align:center; padding:0.9rem; border-color:rgba(96,165,250,0.4);">
+                        <h3 class="item-title" style="font-size:1.55rem; color:#FFFFFF;">Thank You!</h3>
+                        <p style="font-family:var(--font-mono); color:#93C5FD; font-size:0.86rem;">Murshad Aziz &nbsp;·&nbsp; Manahil Faran &nbsp;·&nbsp; Danyal Aqeel &nbsp;&nbsp;|&nbsp;&nbsp; Submitted to: Sir Waseem Ahmad</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =====================================================================
+           STAGE INTERACTIVE DATA
+           ===================================================================== */
+        const FUNNEL_STAGES = [
+            { x: 12,  tag: "STAGE 01 / 06", metric: "Results-Driven Resumes & Referrals", note: "Stage 01 (Recruitment): Candidates apply online or via referral; Google screens for quantified results rather than job descriptions." },
+            { x: 127, tag: "STAGE 02 / 06", metric: "20–30 Min Alignment Screen", note: "Stage 02 (Screening): Recruiter verifies qualifications, role fit, and legal location eligibility." },
+            { x: 242, tag: "STAGE 03 / 06", metric: "Work-Sample Tests (No Brainteasers)", note: "Stage 03 (Assessment): People Analytics abolished brainteasers because job-related coding/case tasks predict real performance." },
+            { x: 357, tag: "STAGE 04 / 06", metric: "4 Rubric Pillars + In-Person Rounds", note: "Stage 04 (Structured Loop): Standardized GCA, Role Knowledge, Leadership & Googleyness scoring; in-person rounds curb AI cheating." },
+            { x: 472, tag: "STAGE 05 / 06", metric: "Separate Peer Hiring Committee", note: "Stage 05 (Governance): An independent committee audits written interviewer packets so no single manager hires on personal bias." },
+            { x: 588, tag: "STAGE 06 / 06", metric: "Pay/GSUs + Background + Noogler", note: "Stage 06 (Onboarding): Salary and Alphabet GSUs are calibrated, background verified, and structured Noogler onboarding begins." }
+        ];
+
+        /* =====================================================================
+           INTERACTIVE WIDGET LOGIC
+           ===================================================================== */
+        function setFunnel(idx, el) {
+            const st = FUNNEL_STAGES[idx];
+            document.querySelectorAll('#hiringCards .paper-card').forEach(c => c.classList.remove('tint-blue'));
+            el.classList.add('tint-blue');
+            document.getElementById('funnelProgressLine').setAttribute('x2', st.x);
+            document.getElementById('funnelStageTag').textContent = st.tag;
+            document.getElementById('funnelMetric').textContent = st.metric;
+            document.getElementById('hiringTakeaway').innerHTML = `<p class="body-copy"><strong>${st.tag}:</strong> ${st.note}</p>`;
+        }
+
+        function pickRung(text, el) {
+            el.parentElement.querySelectorAll('.rung').forEach(r => r.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('rungNote').textContent = text;
+        }
+
+        function update401k(val) {
+            const emp = Number(val);
+            const match = Math.round(Math.max(Math.min(emp, 3000), Math.min(emp, 23500) * 0.5));
+            const total = emp + match;
+            const empPct = total ? (emp / total) * 100 : 0;
+            const matchPct = total ? (match / total) * 100 : 0;
+            document.getElementById('barEmp').style.width = `${empPct}%`;
+            document.getElementById('barMatch').style.width = `${matchPct}%`;
+            document.getElementById('lblEmp').textContent = `Employee: $${emp.toLocaleString()}`;
+            document.getElementById('lblMatch').textContent = `Google Match: +$${match.toLocaleString()}`;
+            document.getElementById('k401TotalLabel').textContent = `TOTAL: $${total.toLocaleString()} / YR`;
+        }
+
+        function setLawFilter(mode, btn) {
+            btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const t = document.getElementById('lawTable');
+            t.classList.remove('only-us', 'only-pk');
+            if (mode === 'us') t.classList.add('only-us');
+            if (mode === 'pk') t.classList.add('only-pk');
+        }
+
+        function filterSynth(mode, btn) {
+            btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#synthBands .synth-str').forEach(e => e.style.opacity = mode === 'lim' ? '0.2' : '1');
+            document.querySelectorAll('#synthBands .synth-lim').forEach(e => e.style.opacity = mode === 'str' ? '0.2' : '1');
+        }
+
+        /* =====================================================================
+           3D PARALLAX TILT MICRO-PHYSICS (antigravity-design-expert)
+           ===================================================================== */
+        function bindTilt() {
+            document.querySelectorAll('.tilt-surface').forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    if (document.body.classList.contains('calm-mode')) return;
+                    const r = el.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    el.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-2px)`;
+                });
+                el.addEventListener('mouseleave', () => {
+                    el.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+                });
+            });
+        }
+
+        /* =====================================================================
+           CORE SLIDE CONTROLLER
+           ===================================================================== */
+        class StageController {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.total = this.slides.length;
+                this.idx = 0;
+                this.locked = false;
+                this.t0 = Date.now();
+
+                this.buildDots();
+                this.observe();
+                this.bindKeys();
+                this.bindWheelTouch();
+                this.bindUI();
+                this.runClock();
+                this.runCounters();
+                this.syncHUD(0);
+            }
+
+            buildDots() {
+                const nav = document.getElementById('navDots');
+                this.slides.forEach((s, i) => {
+                    const b = document.createElement('button');
+                    b.className = 'nav-dot';
+                    b.dataset.label = s.dataset.title || `Slide ${i + 1}`;
+                    b.setAttribute('aria-label', b.dataset.label);
+                    b.addEventListener('click', () => this.goToSlide(i));
+                    nav.appendChild(b);
+                });
+                this.dots = Array.from(nav.querySelectorAll('.nav-dot'));
+            }
+
+            observe() {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(en => {
+                        if (en.isIntersecting) {
+                            en.target.classList.add('visible');
+                            const i = this.slides.indexOf(en.target);
+                            if (i !== -1) this.syncHUD(i);
+                        }
+                    });
+                }, { threshold: 0.55 });
+                this.slides.forEach(s => io.observe(s));
+            }
+
+            goToSlide(i) {
+                const target = Math.max(0, Math.min(this.total - 1, i));
+                this.idx = target;
+                const behavior = document.body.classList.contains('calm-mode') ? 'auto' : 'smooth';
+                this.slides[target].scrollIntoView({ behavior });
+                this.syncHUD(target);
+            }
+
+            syncHUD(i) {
+                this.idx = i;
+                this.dots.forEach((d, k) => d.classList.toggle('active', k === i));
+                const s = this.slides[i];
+                const num = String(i + 1).padStart(2, '0');
+                document.getElementById('islandFolio').textContent = `${num} / ${this.total}`;
+                document.getElementById('islandOwner').textContent = (s.dataset.owner || '').toUpperCase();
+                const col = s.dataset.color || '#3B71E8';
+                const dot = document.getElementById('islandDot');
+                dot.style.background = col;
+                dot.style.color = col;
+                document.getElementById('notesHeader').textContent = `Speaker Notes // Slide ${num} — ${s.dataset.owner || ''}`;
+                document.getElementById('notesBody').textContent = s.dataset.notes || '';
+            }
+
+            bindKeys() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        document.getElementById('notesDrawer').classList.remove('open');
+                        return;
+                    }
+                    if (e.target.tagName === 'INPUT') return;
+
+                    switch (e.key) {
+                        case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ':
+                            e.preventDefault(); this.goToSlide(this.idx + 1); break;
+                        case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+                            e.preventDefault(); this.goToSlide(this.idx - 1); break;
+                        case 'Home': e.preventDefault(); this.goToSlide(0); break;
+                        case 'End': e.preventDefault(); this.goToSlide(this.total - 1); break;
+                        case 'n': case 'N': document.getElementById('notesDrawer').classList.toggle('open'); break;
+                        case 'c': case 'C':
+                            document.body.classList.toggle('calm-mode');
+                            document.getElementById('btnCalm').classList.toggle('active');
+                            break;
+                        case 'f': case 'F': this.toggleFS(); break;
+                    }
+                });
+            }
+
+            bindWheelTouch() {
+                window.addEventListener('wheel', (e) => {
+                    if (this.locked || Math.abs(e.deltaY) < 30) return;
+                    this.locked = true;
+                    this.goToSlide(this.idx + (e.deltaY > 0 ? 1 : -1));
+                    setTimeout(() => { this.locked = false; }, 480);
+                }, { passive: true });
+
+                let sy = 0;
+                window.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
+                window.addEventListener('touchend', e => {
+                    const d = sy - e.changedTouches[0].clientY;
+                    if (Math.abs(d) > 45) this.goToSlide(this.idx + (d > 0 ? 1 : -1));
+                }, { passive: true });
+            }
+
+            bindUI() {
+                document.getElementById('btnNotes').addEventListener('click', () => document.getElementById('notesDrawer').classList.toggle('open'));
+                document.getElementById('btnCalm').addEventListener('click', (e) => {
+                    document.body.classList.toggle('calm-mode');
+                    e.currentTarget.classList.toggle('active');
+                });
+                document.getElementById('btnFS').addEventListener('click', () => this.toggleFS());
+                document.getElementById('stageClock').addEventListener('click', () => { this.t0 = Date.now(); });
+            }
+
+            runClock() {
+                setInterval(() => {
+                    const s = Math.floor((Date.now() - this.t0) / 1000);
+                    document.getElementById('stageClock').textContent =
+                        `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+                }, 1000);
+            }
+
+            runCounters() {
+                document.querySelectorAll('.kinetic-val').forEach(el => {
+                    const target = Number(el.dataset.target || 0);
+                    let cur = 0;
+                    const step = Math.max(1, Math.ceil(target / 22));
+                    const iv = setInterval(() => {
+                        cur = Math.min(target, cur + step);
+                        el.textContent = cur;
+                        if (cur >= target) clearInterval(iv);
+                    }, 34);
+                });
+            }
+
+            toggleFS() {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+                else document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        if (window.location.search.includes('static')) document.body.classList.add('calm-mode');
+        bindTilt();
+        const presentation = new StageController();
+    </script>
+</body>
+</html>
